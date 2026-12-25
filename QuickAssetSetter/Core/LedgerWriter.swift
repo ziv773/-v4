@@ -96,7 +96,7 @@ enum LedgerWriter {
         return out
     }
 
-    private static func cell(_ ref: String, _ value: String, style: Int = 1) -> String {
+    private static func cell(_ ref: String, _ value: String, _ style: Int = 1) -> String {
         "<c r=\"\(ref)\" s=\"\(style)\" t=\"inlineStr\"><is><t xml:space=\"preserve\">\(escapeXml(value))</t></is></c>"
     }
 

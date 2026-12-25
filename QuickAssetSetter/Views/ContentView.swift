@@ -532,6 +532,13 @@ private struct LabeledField: View {
     let label: String
     @Binding var text: String
     var keyboard: UIKeyboardType = .default
+
+    init(_ label: String, text: Binding<String>, keyboard: UIKeyboardType = .default) {
+        self.label = label
+        self._text = text
+        self.keyboard = keyboard
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(label).font(.system(size: 11)).foregroundColor(AppColors.muted)

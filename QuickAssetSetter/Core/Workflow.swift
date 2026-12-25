@@ -44,7 +44,7 @@ final class QuickAssetWorkflow {
         var requestFrame: String = ""
         var responseFrame: String = ""
         var responseApdu: String = ""
-        var details: [String: String] = [:]
+        var details: [String: Any] = [:]
     }
 
     struct ApduExchangeError: Error {
@@ -313,7 +313,7 @@ final class QuickAssetWorkflow {
         do {
             try requireAuthorized()
             let meterNo16 = try effectiveMeterNo(meterNo)
-            let esamData = "40020200" + Axdr.makeAxdrLen(meterNo16.count / 2) + meterNo16
+            let esamData = "40020200" + try Axdr.makeAxdrLen(meterNo16.count / 2) + meterNo16
             let enc = encryptClient.setEsamData(esamData, session, config.operateMode)
             try requireEncryptedSuccess(enc, "ObjMeterFormalSetESAMData")
             let data = try Axdr.makeStruct([
@@ -397,7 +397,7 @@ final class QuickAssetWorkflow {
             if verified.meterNo != expected["40020200"] { mismatches.append("表号") }
             if verified.assetCode != expected["41030200"] { mismatches.append("资产号") }
             if verified.commAddress != expected["40010200"] { mismatches.append("通信地址") }
-            let details = ["expected": expected, "observed": observed, "verified": verified.asDict]
+            let details: [String: Any] = ["expected": expected, "observed": observed, "verified": verified.asDict]
             if !mismatches.isEmpty {
                 verifiedSnapshot = nil
                 return record(StepResult(step: "回读确认", success: false,
@@ -447,7 +447,7 @@ final class QuickAssetWorkflow {
         guard let orig = originalSnapshot else { throw err("尚未采集原备表数据，无法生成维护记录") }
         guard let ver = verifiedSnapshot else { throw err("尚未完成回读确认，无法生成维护记录") }
         return LedgerWriter.Record(region: region,
-                                   oldMeterNo: orig.meterNo, oldCommAddress: orig.commAddress, oldAssetCode: orig.assetCode,
+                                   spareMeterNo: orig.meterNo, spareCommAddress: orig.commAddress, spareAssetCode: orig.assetCode,
                                    newMeterNo: ver.meterNo, newCommAddress: ver.commAddress, newAssetCode: ver.assetCode,
                                    changedDate: changedDate)
     }
@@ -538,7 +538,7 @@ final class QuickAssetWorkflow {
             let frameType = appdata[1]
             if frameType == "00" || frameType == "C0" {
                 responseFrames.append(response)
-                let confirm = Dl698.makeConfirmMsg(currentSaCmd(), config.currentAddress, frameNo: frameNo, nFe: config.nFe)
+                let confirm = Dl698.makeConfirmMsg(currentSaCmd(), config.currentAddress, frameNo, nFe: config.nFe)
                 response = try transport.transact(confirm)
                 continue
             }
@@ -558,7 +558,8 @@ final class QuickAssetWorkflow {
         guard overhead + apduHex.count / 2 <= config.frameMaxSize else {
             throw err("APDU exceeds configured frame_max_size")
         }
-        return Dl698.addLinkLayer("43", addr.saCmd, addr.saText, addr.ca, apduHex, nFe: config.nFe)
+        let caHex = Hex.h2(addr.ca & 0xFF) + Hex.h2((addr.ca >> 8) & 0xFF)
+        return Dl698.addLinkLayer("43", addr.saCmd, addr.saText, caHex, apduHex, nFe: config.nFe)
     }
 
     private func currentSaCmd() -> String { makeLinkAddress().saCmd }

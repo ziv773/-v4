@@ -135,7 +135,7 @@ final class AppModel: ObservableObject {
 
     private func applyResult(_ res: QuickAssetWorkflow.StepResult, stepKey: String) {
         setStep(stepKey, res.success ? .done : .failed, res.message)
-        if let addr = res.details["address"] { currentAddress = addr }
+        if let addr = res.details["address"] as? String { currentAddress = addr }
         if let orig = res.details["original"] as? [String: String] {
             originalSnapshot = QuickAssetWorkflow.Snapshot(
                 meterNo: orig["meter_no"] ?? "", commAddress: orig["comm_address"] ?? "", assetCode: orig["asset_code"] ?? "")

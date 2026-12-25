@@ -105,10 +105,13 @@ enum Axdr {
         return (withType ? "02" : "") + body
     }
     static func makeSid(_ sid: String, _ attach: String, withType: Bool = true) throws -> String {
-        return (withType ? "5D" : "") + Hex.clean(sid) + try makeOctetData(attach)
+        let attachData = try makeOctetData(attach)
+        return (withType ? "5D" : "") + Hex.clean(sid) + attachData
     }
     static func makeSidMac(_ sid: String, _ attach: String, _ mac: String, withType: Bool = true) throws -> String {
-        return (withType ? "5E" : "") + Hex.clean(sid) + try makeOctetData(attach) + try makeOctetData(mac)
+        let attachData = try makeOctetData(attach)
+        let macData = try makeOctetData(mac)
+        return (withType ? "5E" : "") + Hex.clean(sid) + attachData + macData
     }
     static func getRequestNormal(_ oad: String, timetag: String = "00", piid: Int = 0) -> String {
         return "0501" + Hex.h2(piid) + Hex.clean(oad) + Hex.clean(timetag)
@@ -123,7 +126,8 @@ enum Axdr {
         return "0701" + Hex.h2(piid) + Hex.clean(omd) + Hex.clean(data) + Hex.clean(timetag)
     }
     static func securityRequest(_ datatype: Int, _ data: String, _ verifyType: Int, _ verify: String) throws -> String {
-        return "10" + Hex.h2(datatype) + try makeOctetData(data) + Hex.h2(verifyType) + Hex.clean(verify)
+        let dataField = try makeOctetData(data)
+        return "10" + Hex.h2(datatype) + dataField + Hex.h2(verifyType) + Hex.clean(verify)
     }
     static func takeOctetString(_ items: [String], _ offset: Int) throws -> (String, Int) {
         let (length, off) = try readAxdrLen(items, offset)
@@ -207,8 +211,8 @@ enum Dl698 {
         let items = Hex.clean(data).chunked(2)
         if items.count < 6 { return [] }
         for offset in 0..<(items.count - 5) where items[offset] == "68" {
-            let msgLen = (Int(items[offset + 2], radix: 16) ?? 0) + (Int(items[offset + 1], radix: 16) ?? 0) * 256
-            let end = offset + msgLen + 1
+            let msgLen: Int = (Int(items[offset + 2], radix: 16) ?? 0) + (Int(items[offset + 1], radix: 16) ?? 0) * 256
+            let end: Int = offset + msgLen + 1
             if end < items.count && items[end] == "16" { return Array(items[offset...end]) }
         }
         return []
@@ -258,8 +262,22 @@ extension Array {
         var out: [[Element]] = []
         var i = 0
         while i < count {
-            out.append(Array(self[i..<min(i + size, count)]))
+            out.append(Array(self[i..<Swift.min(i + size, count)]))
             i += size
+        }
+        return out
+    }
+}
+
+extension String {
+    func chunked(_ size: Int) -> [String] {
+        guard size > 0 else { return [] }
+        var out: [String] = []
+        var i = startIndex
+        while i < endIndex {
+            let next = index(i, offsetBy: size, limitedBy: endIndex) ?? endIndex
+            out.append(String(self[i..<next]))
+            i = next
         }
         return out
     }
