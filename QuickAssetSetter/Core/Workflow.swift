@@ -313,7 +313,8 @@ final class QuickAssetWorkflow {
         do {
             try requireAuthorized()
             let meterNo16 = try effectiveMeterNo(meterNo)
-            let esamData = "40020200" + try Axdr.makeAxdrLen(meterNo16.count / 2) + meterNo16
+            let esamLen = try Axdr.makeAxdrLen(meterNo16.count / 2)
+            let esamData = "40020200" + esamLen + meterNo16
             let enc = encryptClient.setEsamData(esamData, session, config.operateMode)
             try requireEncryptedSuccess(enc, "ObjMeterFormalSetESAMData")
             let data = try Axdr.makeStruct([
