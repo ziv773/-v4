@@ -1,0 +1,34 @@
+# Codemagic 云端 Mac 构建配置（无需本地 Mac）
+# 用法：在 codemagic.io 连接 GitHub 仓库后选择此配置文件运行
+workflows:
+  ios-ipa:
+    name: Build QuickAssetSetter IPA
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build Release app (unsigned)
+        script: |
+          set -o pipefail
+          xcodebuild \
+            -project QuickAssetSetter.xcodeproj \
+            -scheme QuickAssetSetter \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            EXPANDED_CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee build/xcodebuild.log
+      - name: Pack IPA
+        script: |
+          set -e
+          mkdir -p build/Payload
+          cp -R "build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app" build/Payload/
+          (cd build && zip -qry QuickAssetSetter.ipa Payload)
+          ls -lh build/QuickAssetSetter.ipa
+    artifacts:
+      - build/QuickAssetSetter.ipa
+      - build/xcodebuild.log

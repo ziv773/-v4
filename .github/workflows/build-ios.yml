@@ -1,0 +1,54 @@
+name: Build iOS IPA (Cloud Mac)
+
+# 在 GitHub 云端 macOS runner 上编译并打包 IPA，无需本地 Mac。
+# 触发方式：push 到 main，或在 Actions 页面手动点击 "Run workflow"。
+# 产物：Artifacts -> QuickAssetSetter-IPA -> QuickAssetSetter.ipa
+# 说明：此 IPA 未签名，需在 Windows 上用 Sideloadly / AltStore 以免费 Apple ID 重签后安装到 iPhone。
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build Release app
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project QuickAssetSetter.xcodeproj \
+            -scheme QuickAssetSetter \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            EXPANDED_CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee build/xcodebuild.log
+
+      - name: Pack IPA
+        run: |
+          set -e
+          APP="build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app"
+          test -d "$APP" || { echo "::error::编译产物不存在: $APP"; exit 1; }
+          mkdir -p build/Payload
+          cp -R "$APP" build/Payload/
+          (cd build && zip -qry QuickAssetSetter.ipa Payload)
+          ls -lh build/QuickAssetSetter.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: QuickAssetSetter-IPA
+          path: build/QuickAssetSetter.ipa
+          retention-days: 90
