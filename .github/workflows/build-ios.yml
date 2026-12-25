@@ -41,7 +41,18 @@ jobs:
           RC=$?
           echo "xcodebuild exit code: $RC"
           echo "=== BUILD LOG TAIL ==="
-          tail -n 200 "$LOG"
+          tail -n 120 "$LOG"
+          if [ "$RC" -ne 0 ]; then
+            grep -nE "error:|fatal error|Segmentation fault|Killed|signal|BUILD FAILED" "$LOG" | head -40 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+            {
+              echo "## xcodebuild failed (exit $RC)"
+              echo '```'
+              tail -n 120 "$LOG"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
           exit $RC
 
       - name: Pack IPA
@@ -82,6 +93,7 @@ jobs:
           mkdir -p /tmp/qas-log
           if [ -s "$GITHUB_WORKSPACE/xb.log" ]; then
             cp "$GITHUB_WORKSPACE/xb.log" /tmp/qas-log/last_build.log
+            cp "$GITHUB_WORKSPACE/xb.log" "/tmp/qas-log/build_${GITHUB_RUN_ID}.log"
           else
             {
               echo "NO XCODEBUILD LOG"
