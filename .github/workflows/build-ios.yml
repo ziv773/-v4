@@ -1,9 +1,5 @@
 name: Build iOS IPA (Cloud Mac)
 
-# 在 GitHub 云端 macOS runner 上编译并打包 IPA，无需本地 Mac。
-# 成功：发布 IPA 到 Release v1.0.0 并上传 Artifact
-# 失败：将完整 xcodebuild 日志推送到 ci-logs 分支的 last_build.log
-
 on:
   workflow_dispatch:
   push:
@@ -25,29 +21,33 @@ jobs:
 
       - name: Build Release app
         run: |
-          set -o pipefail
-          mkdir -p build
+          mkdir -p "$GITHUB_WORKSPACE/build"
+          LOG="$GITHUB_WORKSPACE/xb.log"
           xcodebuild \
             -project QuickAssetSetter.xcodeproj \
             -scheme QuickAssetSetter \
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
-            -derivedDataPath build/DerivedData \
+            -derivedDataPath "$GITHUB_WORKSPACE/build/DerivedData" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             EXPANDED_CODE_SIGN_IDENTITY="" \
-            build 2>&1 | tee build/xcodebuild.log
+            build > "$LOG" 2>&1
+          RC=$?
+          echo "xcodebuild exit code: $RC"
+          tail -n 80 "$LOG"
+          exit $RC
 
       - name: Pack IPA
         run: |
           set -e
-          APP="build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app"
+          APP="$GITHUB_WORKSPACE/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app"
           test -d "$APP" || { echo "::error::编译产物不存在: $APP"; exit 1; }
-          mkdir -p build/Payload
-          cp -R "$APP" build/Payload/
-          (cd build && zip -qry QuickAssetSetter.ipa Payload)
-          ls -lh build/QuickAssetSetter.ipa
+          mkdir -p "$GITHUB_WORKSPACE/build/Payload"
+          cp -R "$APP" "$GITHUB_WORKSPACE/build/Payload/"
+          (cd "$GITHUB_WORKSPACE/build" && zip -qry QuickAssetSetter.ipa Payload)
+          ls -lh "$GITHUB_WORKSPACE/build/QuickAssetSetter.ipa"
 
       - name: Publish IPA to Release
         if: success()
@@ -56,7 +56,7 @@ jobs:
         run: |
           set -e
           gh release delete v1.0.0 --yes >/dev/null 2>&1 || true
-          gh release create v1.0.0 build/QuickAssetSetter.ipa \
+          gh release create v1.0.0 "$GITHUB_WORKSPACE/build/QuickAssetSetter.ipa" \
             --title "QuickAssetSetter iOS v1.0.0" \
             --notes "云端 Mac 自动构建的 IPA（未签名，可用 Sideloadly + 免费 Apple ID 重签安装）"
 
@@ -68,22 +68,25 @@ jobs:
           path: build/QuickAssetSetter.ipa
           retention-days: 90
 
-      - name: Publish failure log to ci-logs branch
-        if: failure()
+      - name: Publish build log to ci-logs branch
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
           mkdir -p /tmp/qas-log
-          if [ -f build/xcodebuild.log ]; then
-            cp build/xcodebuild.log /tmp/qas-log/last_build.log
+          if [ -s "$GITHUB_WORKSPACE/xb.log" ]; then
+            cp "$GITHUB_WORKSPACE/xb.log" /tmp/qas-log/last_build.log
           else
-            echo "no xcodebuild.log produced" > /tmp/qas-log/last_build.log
+            {
+              echo "NO XCODEBUILD LOG"
+              ls -la "$GITHUB_WORKSPACE" || true
+            } > /tmp/qas-log/last_build.log
           fi
           cd /tmp/qas-log
           git init -b ci-logs
           git config user.name "CI"
           git config user.email "ci@local"
           git add last_build.log
-          git commit -m "build failure log" >/dev/null 2>&1 || true
+          git commit -m "build log" >/dev/null 2>&1 || true
           git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci-logs
