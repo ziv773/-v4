@@ -244,10 +244,10 @@ final class QuickAssetWorkflow {
         var apdu = ""
         do {
             try requireSessionFields("EsamSerialNo", "MeterNo", "EsamKeyVersion", "KeyState", "ASCTR")
-            let init = encryptClient.initSession(session)
-            try requireEncryptedSuccess(init, "ObjMeterFormalInitSession")
-            session["OutRandHost"] = init["OutRandHost"] ?? ""
-            apdu = try connectRequestApdu(init)
+            let initRes = encryptClient.initSession(session)
+            try requireEncryptedSuccess(initRes, "ObjMeterFormalInitSession")
+            session["OutRandHost"] = initRes["OutRandHost"] ?? ""
+            apdu = try connectRequestApdu(initRes)
             let (reqFrame, respFrame, respApdu) = try sendApdu(apdu)
             let (sessionData, sign) = try parseConnectResponse(respApdu)
             let verify = encryptClient.verifySession(sessionData, sign, session)
@@ -570,7 +570,7 @@ final class QuickAssetWorkflow {
                           addrType: config.addrType)
     }
 
-    private func connectRequestApdu(_ init: JmjClient.Result) throws -> String {
+    private func connectRequestApdu(_ initRes: JmjClient.Result) throws -> String {
         let c = Self.DEFAULT_CONNECT_CONSULT
         guard config.connectType == 2 else { throw err("only symmetric security management link is implemented for this tool") }
         guard config.encryptType == 0 else { throw err("only management encrypt type is implemented for this tool") }
@@ -580,8 +580,8 @@ final class QuickAssetWorkflow {
         apdu += Hex.h2(Int(c["maxSizeOfWindow"] ?? "0") ?? 0)
         apdu += Hex.h4(Int(c["maxSizeOfApdu"] ?? "0") ?? 0)
         apdu += Hex.h8(UInt64(c["nTimeOut"] ?? "0") ?? 0)
-        return apdu + Hex.h2(config.connectType) + "20" + Hex.clean(init["OutSessionInit"] ?? "") +
-               "04" + Hex.clean(init["OutSign"] ?? "") + "00"
+        return apdu + Hex.h2(config.connectType) + "20" + Hex.clean(initRes["OutSessionInit"] ?? "") +
+               "04" + Hex.clean(initRes["OutSign"] ?? "") + "00"
     }
 
     private func parseConnectResponse(_ apdu: String) throws -> (String, String) {
