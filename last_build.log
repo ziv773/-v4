@@ -1,0 +1,267 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project QuickAssetSetter.xcodeproj -scheme QuickAssetSetter -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath /Users/runner/work/-v4/-v4/build/DerivedData CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO EXPANDED_CODE_SIGN_IDENTITY= ARCHS=arm64 ONLY_ACTIVE_ARCH=NO SWIFT_OPTIMIZATION_LEVEL=-Onone SWIFT_WHOLE_MODULE_OPTIMIZATION=NO build
+
+Build settings from command line:
+    ARCHS = arm64
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+    EXPANDED_CODE_SIGN_IDENTITY = 
+    ONLY_ACTIVE_ARCH = NO
+    SDKROOT = iphoneos18.5
+    SWIFT_OPTIMIZATION_LEVEL = -Onone
+    SWIFT_WHOLE_MODULE_OPTIMIZATION = NO
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'QuickAssetSetter' in project 'QuickAssetSetter' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/-v4/-v4/QuickAssetSetter/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 109f71e26415a94334fb328203b07d0c
+Build description path: /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/XCBuildData/109f71e26415a94334fb328203b07d0c.xcbuilddata
+CreateBuildDirectory /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products
+    cd /Users/runner/work/-v4/-v4/QuickAssetSetter.xcodeproj
+    builtin-create-build-directory /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products
+
+CreateBuildDirectory /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex
+    cd /Users/runner/work/-v4/-v4/QuickAssetSetter.xcodeproj
+    builtin-create-build-directory /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk /Users/runner/work/-v4/-v4/build/DerivedData/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
+    cd /Users/runner/work/-v4/-v4/QuickAssetSetter.xcodeproj
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -o /Users/runner/work/-v4/-v4/build/DerivedData/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos
+    cd /Users/runner/work/-v4/-v4/QuickAssetSetter.xcodeproj
+    builtin-create-build-directory /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos
+
+CreateBuildDirectory /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/runner/work/-v4/-v4/QuickAssetSetter.xcodeproj
+    builtin-create-build-directory /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter-5fb8eb81068423a435ce8f5508c1b60d-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/-v4/-v4/QuickAssetSetter.xcodeproj
+    write-file /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter-5fb8eb81068423a435ce8f5508c1b60d-VFS-iphoneos/all-product-headers.yaml
+
+WriteAuxiliaryFile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter.hmap (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    write-file /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter.hmap
+
+WriteAuxiliaryFile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter.DependencyStaticMetadataFileList (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    write-file /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter.DependencyMetadataFileList (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    write-file /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-project-headers.hmap (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    write-file /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-own-target-headers.hmap (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    write-file /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-generated-files.hmap (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    write-file /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-all-target-headers.hmap (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    write-file /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-all-non-framework-target-headers.hmap (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    write-file /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-DebugDylibPath-normal-arm64.txt (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    write-file /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-DebugDylibInstallName-normal-arm64.txt (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    write-file /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter_const_extract_protocols.json (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    write-file /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.SwiftFileList (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    write-file /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.SwiftConstValuesFileList (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    write-file /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.LinkFileList (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    write-file /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter-OutputFileMap.json (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    write-file /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter-OutputFileMap.json
+
+MkDir /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    /bin/mkdir -p /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app
+
+Ld /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/__preview.dylib normal (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0 -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -Os -L/Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos -F/Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos -install_name @rpath/QuickAssetSetter.debug.dylib -dead_strip -Xlinker -dependency_info -Xlinker /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter_dependency_info.dat -o /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/__preview.dylib
+
+MkDir /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/assetcatalog_output/unthinned (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    /bin/mkdir -p /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/assetcatalog_output/thinned (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    /bin/mkdir -p /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/-v4/-v4/QuickAssetSetter/Assets.xcassets (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/-v4/-v4/QuickAssetSetter/Assets.xcassets --compile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region zh_CN --target-device iphone --target-device ipad --minimum-deployment-target 16.0 --platform iphoneos --bundle-identifier cn.edatahub.assetsetter --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app /Users/runner/work/-v4/-v4/QuickAssetSetter/Assets.xcassets (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/-v4/-v4/QuickAssetSetter/Assets.xcassets --compile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region zh_CN --target-device iphone --target-device ipad --minimum-deployment-target 16.0 --platform iphoneos
+/* com.apple.actool.compilation-results */
+/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/assetcatalog_generated_info.plist_thinned
+
+
+LinkAssetCatalog /Users/runner/work/-v4/-v4/QuickAssetSetter/Assets.xcassets (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    builtin-linkAssetCatalog --thinned /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app --plist-output /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/assetcatalog_generated_info.plist
+
+ProcessInfoPlistFile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/Info.plist /Users/runner/work/-v4/-v4/QuickAssetSetter/Info.plist (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    builtin-infoPlistUtility /Users/runner/work/-v4/-v4/QuickAssetSetter/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/Info.plist
+
+SwiftDriver QuickAssetSetter normal arm64 com.apple.xcode.tools.swift.compiler (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name QuickAssetSetter -Onone -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios16.0 -g -module-cache-path /Users/runner/work/-v4/-v4/build/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -index-store-path /Users/runner/work/-v4/-v4/build/DerivedData/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos -F /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos -emit-localized-strings -emit-localized-strings-path /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64 -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /Users/runner/work/-v4/-v4/build/DerivedData/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/-v4/-v4/build/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-generated-files.hmap -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-own-target-headers.hmap -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-project-headers.hmap -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter-Swift.h -working-directory /Users/runner/work/-v4/-v4 -no-emit-module-separately-wmo
+
+SwiftDriver\ Compilation QuickAssetSetter normal arm64 com.apple.xcode.tools.swift.compiler (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name QuickAssetSetter -Onone -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios16.0 -g -module-cache-path /Users/runner/work/-v4/-v4/build/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -index-store-path /Users/runner/work/-v4/-v4/build/DerivedData/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos -F /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos -emit-localized-strings -emit-localized-strings-path /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64 -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /Users/runner/work/-v4/-v4/build/DerivedData/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/-v4/-v4/build/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-generated-files.hmap -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-own-target-headers.hmap -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-project-headers.hmap -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter-Swift.h -working-directory /Users/runner/work/-v4/-v4 -no-emit-module-separately-wmo
+
+SwiftCompile normal arm64 Compiling\ QuickAssetSetterApp.swift,\ ContentView.swift,\ Protocol.swift,\ JmjClient.swift,\ BleTransport.swift,\ Workflow.swift,\ LedgerWriter.swift,\ AppModel.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/-v4/-v4/QuickAssetSetter/QuickAssetSetterApp.swift /Users/runner/work/-v4/-v4/QuickAssetSetter/Views/ContentView.swift /Users/runner/work/-v4/-v4/QuickAssetSetter/Core/Protocol.swift /Users/runner/work/-v4/-v4/QuickAssetSetter/Core/JmjClient.swift /Users/runner/work/-v4/-v4/QuickAssetSetter/Core/BleTransport.swift /Users/runner/work/-v4/-v4/QuickAssetSetter/Core/Workflow.swift /Users/runner/work/-v4/-v4/QuickAssetSetter/Core/LedgerWriter.swift /Users/runner/work/-v4/-v4/QuickAssetSetter/Core/AppModel.swift /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+
+CompileSwift normal arm64 (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    
+/Users/runner/work/-v4/-v4/QuickAssetSetter/Core/BleTransport.swift:97:34: warning: capture of 'self' with non-sendable type 'BleTransport?' in a '@Sendable' closure
+                guard let self = self, let c = self.scanContinuation else { return }
+                                 ^
+/Users/runner/work/-v4/-v4/QuickAssetSetter/Core/BleTransport.swift:5:13: note: class 'BleTransport' does not conform to the 'Sendable' protocol
+final class BleTransport: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
+            ^
+
+SwiftDriverJobDiscovery normal arm64 Compiling QuickAssetSetterApp.swift, ContentView.swift, Protocol.swift, JmjClient.swift, BleTransport.swift, Workflow.swift, LedgerWriter.swift, AppModel.swift, GeneratedAssetSymbols.swift (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+
+SwiftDriver\ Compilation\ Requirements QuickAssetSetter normal arm64 com.apple.xcode.tools.swift.compiler (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name QuickAssetSetter -Onone -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios16.0 -g -module-cache-path /Users/runner/work/-v4/-v4/build/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -index-store-path /Users/runner/work/-v4/-v4/build/DerivedData/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos -F /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos -emit-localized-strings -emit-localized-strings-path /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64 -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /Users/runner/work/-v4/-v4/build/DerivedData/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/-v4/-v4/build/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-generated-files.hmap -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-own-target-headers.hmap -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-project-headers.hmap -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter-Swift.h -working-directory /Users/runner/work/-v4/-v4 -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/DerivedSources/QuickAssetSetter-Swift.h /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter-Swift.h (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter-Swift.h -o /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/DerivedSources/QuickAssetSetter-Swift.h
+
+Copy /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.swiftmodule (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.swiftmodule /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.swiftdoc (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.swiftdoc /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.abi.json (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.abi.json /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.swiftsourceinfo (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.swiftsourceinfo /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/QuickAssetSetter.debug.dylib normal (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0 -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -Os -L/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos -F/Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos -filelist /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.LinkFileList -install_name @rpath/QuickAssetSetter.debug.dylib -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.swiftmodule -lz -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/QuickAssetSetter.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-ExecutorLinkFileList-normal-arm64.txt (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    construct-stub-executor-link-file-list /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/QuickAssetSetter.debug.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+
+GenerateDSYMFile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app.dSYM /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/QuickAssetSetter.debug.dylib (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/QuickAssetSetter.debug.dylib -o /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app.dSYM
+
+Ld /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/QuickAssetSetter normal (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -Os -L/Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos -F/Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/QuickAssetSetter.debug.dylib -o /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/QuickAssetSetter
+
+GenerateDSYMFile /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app.dSYM /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/QuickAssetSetter (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil -q /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/QuickAssetSetter -o /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app.dSYM
+
+ExtractAppIntentsMetadata (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name QuickAssetSetter --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 16.0 --bundle-identifier cn.edatahub.assetsetter --output /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app --target-triple arm64-apple-ios16.0 --binary-file /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/QuickAssetSetter --dependency-file /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter_dependency_info.dat --stringsdata-file /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.SwiftFileList --metadata-file-list /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/Objects-normal/arm64/QuickAssetSetter.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-25 08:49:54.745 appintentsmetadataprocessor[2242:9628] Starting appintentsmetadataprocessor export
+2026-12-25 08:49:54.755 appintentsmetadataprocessor[2242:9628] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/QuickAssetSetter.debug.dylib --scan-folder /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/Frameworks --scan-folder /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/PlugIns --scan-folder /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/SystemExtensions --scan-folder /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/Extensions --platform iphoneos --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/Info.plist --temp-dir-path /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/ssu --bundle-id cn.edatahub.assetsetter --product-path /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app --extracted-metadata-path /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app/Metadata.appintents --metadata-file-list /Users/runner/work/-v4/-v4/build/DerivedData/Build/Intermediates.noindex/QuickAssetSetter.build/Release-iphoneos/QuickAssetSetter.build/QuickAssetSetter.DependencyMetadataFileList --archive-ssu-assets
+2026-12-25 08:49:54.807 appintentsnltrainingprocessor[2246:9644] Parsing options for appintentsnltrainingprocessor
+2026-12-25 08:49:54.809 appintentsnltrainingprocessor[2246:9644] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    builtin-RegisterExecutionPolicyException /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app
+
+Validate /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    builtin-validationUtility /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app -validate-for-store -infoplist-subpath Info.plist
+warning: All interface orientations must be supported unless the app requires full screen. (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+
+Touch /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app (in target 'QuickAssetSetter' from project 'QuickAssetSetter')
+    cd /Users/runner/work/-v4/-v4
+    /usr/bin/touch -c /Users/runner/work/-v4/-v4/build/DerivedData/Build/Products/Release-iphoneos/QuickAssetSetter.app
+
+** BUILD SUCCEEDED **
+
