@@ -35,10 +35,13 @@ jobs:
             EXPANDED_CODE_SIGN_IDENTITY="" \
             ARCHS=arm64 \
             ONLY_ACTIVE_ARCH=NO \
+            SWIFT_OPTIMIZATION_LEVEL=-Onone \
+            SWIFT_WHOLE_MODULE_OPTIMIZATION=NO \
             build > "$LOG" 2>&1
           RC=$?
           echo "xcodebuild exit code: $RC"
-          tail -n 80 "$LOG"
+          echo "=== BUILD LOG TAIL ==="
+          tail -n 200 "$LOG"
           exit $RC
 
       - name: Pack IPA
