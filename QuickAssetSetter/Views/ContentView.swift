@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import UniformTypeIdentifiers
 
 // MARK: - Apple HIG Light 色板（与 PC 版 / Android 版保持一致）

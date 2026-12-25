@@ -185,14 +185,15 @@ enum LedgerWriter {
 
     // MARK: - 最小 ZIP 写入（Store 模式，合法 OOXML 包）
 
-    private static func crc32(_ data: Data) -> UInt32 {
-        var crc = crc32(0, nil, 0)
-        data.withUnsafeBytes { raw in
-            if let base = raw.baseAddress {
-                crc = crc32(crc, base.assumingMemoryBound(to: UInt8.self), UInt32(data.count))
+    private static func crc32Of(_ data: Data) -> UInt32 {
+        var crc: UInt32 = 0xFFFFFFFF
+        for b in data {
+            crc ^= UInt32(b)
+            for _ in 0..<8 {
+                crc = (crc >> 1) ^ ((crc & 1) != 0 ? 0xEDB88320 : 0)
             }
         }
-        return UInt32(truncatingIfNeeded: crc)
+        return crc ^ 0xFFFFFFFF
     }
 
     private static func le16(_ v: UInt16) -> [UInt8] { [UInt8(v & 0xFF), UInt8((v >> 8) & 0xFF)] }
@@ -206,7 +207,7 @@ enum LedgerWriter {
         var offset: UInt32 = 0
         for (name, data) in entries {
             let nameBytes = Data(name.utf8)
-            let crc = crc32(data)
+            let crc = crc32Of(data)
             var local = Data()
             local.append(contentsOf: le32(0x04034B50))
             local.append(contentsOf: le16(20))       // version needed
