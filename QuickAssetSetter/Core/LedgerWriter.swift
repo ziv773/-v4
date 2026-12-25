@@ -298,6 +298,7 @@ enum LedgerWriter {
         var stream = z_stream()
         var out: [UInt8] = []
         var chunk = [UInt8](repeating: 0, count: 16384)
+        let chunkCount = chunk.count
         let ok = comp.withUnsafeBufferPointer { inBuf -> Bool in
             stream.next_in = UnsafeMutablePointer<UInt8>(mutating: inBuf.baseAddress!)
             stream.avail_in = uInt(comp.count)
@@ -305,7 +306,7 @@ enum LedgerWriter {
             while true {
                 let ret: Int32 = chunk.withUnsafeMutableBytes { buf in
                     stream.next_out = buf.baseAddress!.assumingMemoryBound(to: UInt8.self)
-                    stream.avail_out = uInt(chunk.count)
+                    stream.avail_out = uInt(chunkCount)
                     return inflate(&stream, Z_NO_FLUSH)
                 }
                 let produced = chunk.count - Int(stream.avail_out)
