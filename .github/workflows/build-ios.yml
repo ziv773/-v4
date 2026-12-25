@@ -26,6 +26,7 @@ jobs:
       - name: Build Release app
         run: |
           set -o pipefail
+          mkdir -p build
           xcodebuild \
             -project QuickAssetSetter.xcodeproj \
             -scheme QuickAssetSetter \
